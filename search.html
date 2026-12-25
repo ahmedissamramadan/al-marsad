@@ -289,10 +289,18 @@
       if (m && (pos === -1 || m.index < pos)) pos = m.index;
     }
     if (pos === -1) return clip(text, n);
-    var start = pos - 90;
-    if (start + n > text.length) start = text.length - n;
+    var start = pos - 90, end = start + n, sp;
+    if (end > text.length) { end = text.length; start = end - n; }
     if (start < 0) start = 0;
-    return (start > 0 ? '… ' : '') + text.slice(start, start + n) + (start + n < text.length ? ' …' : '');
+    if (start > 0) {
+      sp = text.indexOf(' ', start);
+      if (sp > -1 && sp < pos) start = sp + 1;
+    }
+    if (end < text.length) {
+      sp = text.lastIndexOf(' ', end);
+      if (sp > pos) end = sp;
+    }
+    return (start > 0 ? '… ' : '') + text.slice(start, end) + (end < text.length ? ' …' : '');
   }
 
   function lineCard(rec, body, tokens, hiddenGroup) {
