@@ -709,3 +709,38 @@ p.prose:last-child{margin-bottom:0}
 .pending .pending__btn{margin:16px 0 0}
 .btn.is-pending{background:var(--ink-2);border-color:var(--ink-2);color:var(--bg);opacity:.7;cursor:not-allowed}
 .btn.is-pending:hover{background:var(--ink-2);border-color:var(--ink-2);color:var(--bg)}
+
+/* ============================================================
+   ضبط الموبايل والتخطيط المتجاوب
+   (مقيّد بعروض أقل من الديسكتوب، ولا يغيّر تصميم 1440)
+   ============================================================ */
+
+/* الأقسام كانت تفقد هوامش الحاوية الجانبية لأن .page-body يضبط padding شامل */
+@media (max-width:1320px){
+  .container.page-body{padding-inline:20px}
+}
+
+/* رأس الموقع على الشاشات المتوسطة والصغيرة */
+@media (max-width:980px){
+  .site-header__inner{padding-block:10px 6px}
+  .site-nav{gap:0;justify-content:space-between;padding:10px 0 2px}
+}
+
+/* الموبايل: عناوين الأقسام والفصول فوق بعضها بدل ما الرقم يقع على النص */
+@media (max-width:700px){
+  h2{font-size:30px;line-height:1.24}
+  .section__head,
+  .ch-head{flex-direction:column-reverse;align-items:flex-start;gap:5px;margin-bottom:20px}
+  .section__num,
+  .ch-num{font-size:12px}
+  .page-head h1{font-size:34px;line-height:1.22}
+  .section{padding:32px 0}
+  .page-body{padding-block:36px 60px}
+}
+
+@media (max-width:380px){
+  h2{font-size:27px}
+  .page-head h1{font-size:30px}
+  .site-nav a{font-size:12.5px}
+  .statement{padding:18px 15px}
+}
