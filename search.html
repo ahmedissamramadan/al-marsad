@@ -71,6 +71,15 @@
 .search__text{display:block;margin-top:5px;font-size:calc(14px * var(--fs));line-height:1.9;color:var(--ink-2)}
 .search__text mark{background:transparent;color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--red)}
 .search__empty{margin:22px 0 0;font-size:calc(15px * var(--fs));line-height:1.9;color:var(--ink-2)}
+.search__more{
+  display:inline-block;margin:0 0 18px;
+  font-family:var(--font-body);font-size:13px;line-height:1.6;color:var(--ink-2);
+  background:transparent;border:1px solid var(--line);border-radius:var(--radius);
+  padding:9px 14px;cursor:pointer;
+}
+.search__more:hover{color:var(--red);border-color:var(--red)}
+.search__more:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.search__hit[hidden]{display:none}
 @media (max-width:640px){
   .search{padding:20px 0 0}
   .search__input{font-size:16px;padding:12px 13px}
@@ -254,6 +263,37 @@
   }
 
   var WEIGHT = { 'عنوان': 0, 'اقتباس': 1, 'مصدر': 2, 'نص': 3 };
+  var QUOTES_SHOWN = 3;
+
+  function clip(s, n) {
+    s = s || '';
+    if (s.length > n) s = s.slice(0, n).replace(/\s+\S*$/, '') + '…';
+    return s;
+  }
+
+  function pageFirstLine(p) {
+    var i, r;
+    for (i = 0; i < INDEX.length; i++) {
+      r = INDEX[i].r;
+      if (r.p === p && r.x) return r.x;
+    }
+    return '';
+  }
+
+  function lineCard(rec, body, tokens, hiddenGroup) {
+    return '<a class="search__hit" href="' + rec.p + (rec.a ? '#' + rec.a : '') + '"' +
+      (hiddenGroup === null ? '' : ' hidden data-g="' + hiddenGroup + '"') + '>' +
+      '<span class="search__kind">' + esc(rec.k) + '</span>' +
+      '<span class="search__page">' + esc(rec.t) + (rec.h && rec.k !== 'عنوان' ? ' · ' + esc(rec.h) : '') + '</span>' +
+      '<span class="search__text">' + highlight(clip(body, 210), tokens) + '</span>' +
+      '</a>';
+  }
+
+  function plural(n, one, two, many) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    return n + ' ' + many;
+  }
 
   function run() {
     var q = norm(input.value);
@@ -277,25 +317,69 @@
     }
     hits.sort(function (a, b) { return a.score - b.score; });
 
-    var shown = hits.slice(0, 60);
-    var html = '';
     if (!hits.length) {
-      html = '<p class="search__empty">مفيش سطر فيه «' + esc(input.value) + '». جرّب كلمة أقصر، أو كلمة من نص اقتباس، أو اسم مصدر.</p>';
+      out.innerHTML = '<p class="search__empty">مفيش سطر فيه «' + esc(input.value) + '». جرّب كلمة أقصر، أو كلمة من نص اقتباس، أو اسم مصدر.</p>';
       meta.textContent = 'صفر نتيجة في ' + INDEX.length + ' سطرًا.';
-    } else {
-      meta.textContent = hits.length + (hits.length === 1 ? ' نتيجة' : ' نتيجة') + (hits.length > 60 ? ' · أول ٦٠' : '');
-      for (i = 0; i < shown.length; i++) {
-        rec = shown[i].rec.r;
-        var href = rec.p + (rec.a ? '#' + rec.a : '');
-        var body = rec.x || rec.h;
-        if (body.length > 210) body = body.slice(0, 210).replace(/\s+\S*$/, '') + '…';
-        html += '<a class="search__hit" href="' + href + '">' +
-          '<span class="search__kind">' + esc(rec.k) + '</span>' +
-          '<span class="search__page">' + esc(rec.t) + (rec.h && rec.k !== 'عنوان' ? ' · ' + esc(rec.h) : '') + '</span>' +
-          '<span class="search__text">' + highlight(body, tokens) + '</span>' +
-          '</a>';
+      return;
+    }
+
+    // تجميع النتائج على الصفحات: الصفحة أولًا، وتحتها اقتباساتها
+    var groups = [], byPage = {}, g, p;
+    for (i = 0; i < hits.length; i++) {
+      p = hits[i].rec.r.p;
+      g = byPage[p];
+      if (!g) { g = { p: p, hits: [] }; byPage[p] = g; groups.push(g); }
+      g.hits.push(hits[i]);
+    }
+
+    var html = '', gi, titleHit, bestHit, r, ctx, href, quotes, hidden, label;
+    for (gi = 0; gi < groups.length; gi++) {
+      g = groups[gi];
+      titleHit = null;
+      for (i = 0; i < g.hits.length; i++) {
+        r = g.hits[i].rec.r;
+        if (r.k === 'عنوان' && r.h === r.t && !r.a) { titleHit = g.hits[i]; break; }
+      }
+      bestHit = null;
+      for (i = 0; i < g.hits.length; i++) {
+        if (g.hits[i] !== titleHit) { bestHit = g.hits[i]; break; }
+      }
+      ctx = '';
+      if (bestHit) ctx = bestHit.rec.r.x || bestHit.rec.r.h;
+      if (!ctx && titleHit) ctx = titleHit.rec.r.x || '';
+      if (!ctx) ctx = pageFirstLine(g.p);
+      r = (titleHit || g.hits[0]).rec.r;
+      href = (titleHit || !bestHit || !bestHit.rec.r.a) ? g.p : g.p + '#' + bestHit.rec.r.a;
+      html += '<a class="search__hit" href="' + href + '">' +
+        '<span class="search__kind">صفحة</span>' +
+        '<span class="search__page">' + esc(r.t) + (r.s ? ' · ' + esc(r.s) : '') + '</span>' +
+        (ctx ? '<span class="search__text">' + highlight(clip(ctx, 210), tokens) + '</span>' : '') +
+        '</a>';
+
+      quotes = [];
+      for (i = 0; i < g.hits.length; i++) {
+        if (g.hits[i] === titleHit) continue;
+        if (g.hits[i].rec.r.k !== 'اقتباس') continue;
+        if (bestHit && g.hits[i] === bestHit) continue;
+        quotes.push(g.hits[i]);
+      }
+      for (i = 0; i < quotes.length && i < QUOTES_SHOWN; i++) {
+        r = quotes[i].rec.r;
+        html += lineCard(r, r.x || r.h, tokens, null);
+      }
+      if (quotes.length > QUOTES_SHOWN) {
+        hidden = quotes.length - QUOTES_SHOWN;
+        for (i = QUOTES_SHOWN; i < quotes.length; i++) {
+          r = quotes[i].rec.r;
+          html += lineCard(r, r.x || r.h, tokens, gi);
+        }
+        label = 'باقي الاقتباسات (' + hidden + ')';
+        html += '<button type="button" class="search__more" data-more="' + gi + '" aria-expanded="false">' + label + '</button>';
       }
     }
+
+    meta.textContent = plural(hits.length, 'نتيجة واحدة', 'نتيجتان', 'نتيجة') +
+      ' في ' + plural(groups.length, 'صفحة واحدة', 'صفحتين', 'صفحات');
     out.innerHTML = html;
   }
 
@@ -308,6 +392,16 @@
     input.value = '';
     input.focus();
     run();
+  });
+  out.addEventListener('click', function (e) {
+    var b = e.target;
+    while (b && b !== out && !(b.tagName === 'BUTTON' && b.getAttribute('data-more') !== null)) b = b.parentNode;
+    if (!b || b === out) return;
+    var gi = b.getAttribute('data-more');
+    var nodes = out.querySelectorAll('[data-g="' + gi + '"]');
+    for (var k = 0; k < nodes.length; k++) nodes[k].removeAttribute('hidden');
+    b.setAttribute('aria-expanded', 'true');
+    if (b.parentNode) b.parentNode.removeChild(b);
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); }
