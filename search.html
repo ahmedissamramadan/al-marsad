@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>المرصد · بحث في الموقع</title>
+<meta name="description" content="بحث فوري في كل صفحات المرصد: العناوين، والأقسام، والاقتباسات، وأسماء المصادر. يعمل داخل المتصفح بلا سيرفر وبلا خدمة خارجية.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+</head>
+<body id="top">
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html">المرصد</a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="kharita.html">الخريطة</a>
+      <a href="mawaqif.html">المواقف</a>
+      <a href="adyan.html">الديانات</a>
+      <a href="zaman.html">الخط الزمني</a>
+      <a href="index.html#files">الملفات</a>
+      <a href="manhaj.html">المنهج</a>
+      <a href="tasheeh.html">التصحيح</a>
+      <a href="search.html" aria-current="page">بحث</a>
+    </nav>
+    <div class="tools">
+      <div class="tool-group fontsize" role="group" aria-label="حجم الخط">
+        <button type="button" id="fontDown" dir="ltr" aria-label="تصغير الخط">A−</button>
+        <span class="fontsize__pct" id="fontPct" dir="ltr">100%</span>
+        <button type="button" id="fontUp" dir="ltr" aria-label="تكبير الخط">A+</button>
+      </div>
+      <div class="tool-group themes" role="group" aria-label="المظهر">
+        <button type="button" data-theme-btn="light" aria-pressed="true" title="نهاري" aria-label="الوضع النهاري">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button type="button" data-theme-btn="paper" aria-pressed="false" title="ورقي" aria-label="الوضع الورقي">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </button>
+        <button type="button" data-theme-btn="dark" aria-pressed="false" title="ليلي" aria-label="الوضع الليلي">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+      <button type="button" class="print-btn" id="printBtn">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>طباعة / PDF</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="page-head">
+    <p class="eyebrow"><span>أداة · تعمل في المتصفح وحده</span><span class="eyebrow__line" aria-hidden="true"></span></p>
+    <h1>بحث في الموقع</h1>
+    <p class="page-head__lead">يكتب لك ما في الصفحات نفسها: العنوان، والقسم، والعناوين الفرعية، والاقتباسات، وأسماء المصادر. البحث يجري في جهازك: لا سيرفر، ولا خدمة بحث خارجية، ولا يُرسَل ما تكتبه إلى أي مكان. يتجاهل التشكيل، ويوحّد الألف والهمزة والتاء المربوطة، فتجد «الاله» و«الإله» و«إله» بالنتيجة نفسها.</p>
+  </div>
+</div>
+
+<div class="container page-body">
+
+  <div class="search">
+    <label class="search__label" for="q">الكلمة أو الجملة</label>
+    <div class="search__field">
+      <input id="q" class="search__input" type="search" dir="auto" autocomplete="off" spellcheck="false" placeholder="مثال: الطور · معضلة الشر · الهندوسية · Puruṣa" aria-describedby="meta">
+      <button type="button" id="clear" class="search__clear" hidden>مسح</button>
+    </div>
+    <p class="search__meta" id="meta" aria-live="polite">جارٍ تحميل الفهرس…</p>
+    <noscript><p class="search__meta">البحث يحتاج تشغيل JavaScript في المتصفح. الصفحات نفسها تعمل بلا JavaScript، والفهرس ملف واحد يمكن فتحه مباشرة: <a class="src-link" href="search-index.json">search-index.json</a>.</p></noscript>
+  </div>
+
+  <div class="search__results" id="results"></div>
+
+  <section class="section" style="margin-top:56px">
+    <div class="section__head"><h2>إيه اللي بيتفهرس</h2><span class="section__num">01 §</span></div>
+    <dl class="defs">
+      <div class="def">
+        <dt>١ · العناوين والأقسام</dt>
+        <dd>عنوان كل صفحة، والقسم اللي تتبعه، وكل عنوان فرعي جواها. النتيجة بتوريك الصفحة والقسم قبل السطر.</dd>
+      </div>
+      <div class="def">
+        <dt>٢ · الاقتباسات والمصادر</dt>
+        <dd>نصوص الاقتباسات زي ما هي في الصفحة، وأسطر المصادر اللي تحتها، فتقدر توصل من كلمة في اقتباس لصفحتها في خطوة.</dd>
+      </div>
+      <div class="def">
+        <dt>٣ · مش بيدوّر في إيه</dt>
+        <dd>ما بيدوّرش في الكود ولا في الناڤ ولا في أسماء الملفات. ولو كلمة مش موجودة، بيقول لك إنها مش موجودة، وما بيقترحش بدايل من عنده.</dd>
+      </div>
+    </dl>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="site-footer__title">المرصد</p>
+    <p class="site-footer__meta">نفحص ما يُقال، وننشر ما يثبت.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var input = document.getElementById('q');
+  var out = document.getElementById('results');
+  var meta = document.getElementById('meta');
+  var clearBtn = document.getElementById('clear');
+  var INDEX = null;
+  var LOADING = false;
+  var TIMER = null;
+
+  var SKIP = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u06DF-\u06E8\u06EA-\u06ED\u0640]/;
+  var MAP = { 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ة': 'ه', 'ؤ': 'و', 'ئ': 'ي', 'ء': '' };
+
+  function norm(s) {
+    s = s.normalize('NFD').replace(/[\u0300-\u036F]/g, '');
+    var o = '', c, i;
+    for (i = 0; i < s.length; i++) {
+      c = s.charAt(i);
+      if (SKIP.test(c)) continue;
+      c = MAP[c] !== undefined ? MAP[c] : c;
+      if (/[\u0600-\u06FF0-9a-zA-Z]/.test(c)) o += c;
+      else o += ' ';
+    }
+    return o.replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+
+  function esc(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function rxFor(tok) {
+    var cls = { 'ا': '[اأإآٱ]', 'ي': '[يى]', 'ه': '[هة]', 'و': '[وؤ]' };
+    var p = '', i, ch;
+    for (i = 0; i < tok.length; i++) {
+      ch = tok.charAt(i);
+      p += (cls[ch] || ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) + '[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u0640]*';
+    }
+    try { return new RegExp(p, 'gi'); } catch (e) { return null; }
+  }
+
+  function highlight(text, tokens) {
+    var src = [], i, rx, parts;
+    for (i = 0; i < tokens.length; i++) {
+      rx = rxFor(tokens[i]);
+      if (rx) src.push(rx.source);
+    }
+    if (!src.length) return esc(text);
+    parts = text.split(new RegExp('(' + src.join('|') + ')', 'gi'));
+    var out = '';
+    for (i = 0; i < parts.length; i++) {
+      out += (i % 2) ? '<mark>' + esc(parts[i]) + '</mark>' : esc(parts[i]);
+    }
+    return out;
+  }
+
+  function load() {
+    if (INDEX || LOADING) return;
+    LOADING = true;
+    fetch('search-index.json', { cache: 'force-cache' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        INDEX = (d.records || []).map(function (r) {
+          return { r: r, n: norm((r.h || '') + ' ' + (r.x || '') + ' ' + (r.t || '') + ' ' + (r.s || '')) };
+        });
+        LOADING = false;
+        meta.textContent = INDEX.length + ' سطرًا مفهرسًا في ' + countPages() + ' صفحات. اكتب كلمة.';
+        run();
+      })
+      .catch(function () {
+        LOADING = false;
+        meta.textContent = 'تعذّر تحميل الفهرس. جرّب تحديث الصفحة.';
+      });
+  }
+
+  function countPages() {
+    var seen = {}, n = 0, i;
+    for (i = 0; i < INDEX.length; i++) { if (!seen[INDEX[i].r.p]) { seen[INDEX[i].r.p] = 1; n++; } }
+    return n;
+  }
+
+  var WEIGHT = { 'عنوان': 0, 'اقتباس': 1, 'مصدر': 2, 'نص': 3 };
+
+  function run() {
+    var q = norm(input.value);
+    clearBtn.hidden = input.value.length === 0;
+    if (!INDEX) { load(); return; }
+    if (!q) { out.innerHTML = ''; meta.textContent = INDEX.length + ' سطرًا مفهرسًا في ' + countPages() + ' صفحات. اكتب كلمة.'; return; }
+
+    var tokens = q.split(' ').filter(Boolean);
+    var hits = [], i, j, rec, ok, score, pos;
+    for (i = 0; i < INDEX.length; i++) {
+      rec = INDEX[i];
+      ok = true;
+      score = 0;
+      for (j = 0; j < tokens.length; j++) {
+        pos = rec.n.indexOf(tokens[j]);
+        if (pos === -1) { ok = false; break; }
+        score += pos;
+      }
+      if (!ok) continue;
+      hits.push({ rec: rec, score: (WEIGHT[rec.r.k] || 3) * 100000 + score });
+    }
+    hits.sort(function (a, b) { return a.score - b.score; });
+
+    var shown = hits.slice(0, 60);
+    var html = '';
+    if (!hits.length) {
+      html = '<p class="search__empty">مفيش سطر فيه «' + esc(input.value) + '». جرّب كلمة أقصر، أو كلمة من نص اقتباس، أو اسم مصدر.</p>';
+      meta.textContent = 'صفر نتيجة في ' + INDEX.length + ' سطرًا.';
+    } else {
+      meta.textContent = hits.length + (hits.length === 1 ? ' نتيجة' : ' نتيجة') + (hits.length > 60 ? ' · أول ٦٠' : '');
+      for (i = 0; i < shown.length; i++) {
+        rec = shown[i].rec.r;
+        var href = rec.p + (rec.a ? '#' + rec.a : '');
+        var body = rec.x || rec.h;
+        if (body.length > 210) body = body.slice(0, 210).replace(/\s+\S*$/, '') + '…';
+        html += '<a class="search__hit" href="' + href + '">' +
+          '<span class="search__kind">' + esc(rec.k) + '</span>' +
+          '<span class="search__page">' + esc(rec.t) + (rec.h && rec.k !== 'عنوان' ? ' · ' + esc(rec.h) : '') + '</span>' +
+          '<span class="search__text">' + highlight(body, tokens) + '</span>' +
+          '</a>';
+      }
+    }
+    out.innerHTML = html;
+  }
+
+  input.addEventListener('input', function () {
+    clearTimeout(TIMER);
+    TIMER = setTimeout(run, 70);
+  });
+  input.addEventListener('focus', load);
+  clearBtn.addEventListener('click', function () {
+    input.value = '';
+    input.focus();
+    run();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+  });
+  load();
+  if (location.search.indexOf('q=') > -1) {
+    var m = location.search.match(/[?&]q=([^&]*)/);
+    if (m) { input.value = decodeURIComponent(m[1].replace(/\+/g, ' ')); run(); }
+  }
+})();
+</script>
+
+</body>
+</html>
