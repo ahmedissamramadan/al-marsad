@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التصحيح وحق الرد · المرصد</title>
+<meta name="description" content="سياسة التصحيح وحق الرد في المرصد: كيف يرسل صاحب الملف رده، ومدة الرد، وكيف يُنشر التصحيح في نفس المكان وبنفس الحجم.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+</head>
+<body id="top">
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html">المرصد</a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="manhaj.html">المنهج</a>
+      <a href="index.html#files">الملفات</a>
+      <a href="tasheeh.html" aria-current="page">التصحيح</a>
+    </nav>
+    <div class="tools">
+      <div class="tool-group fontsize" role="group" aria-label="حجم الخط">
+        <button type="button" id="fontDown" dir="ltr" aria-label="تصغير الخط">A−</button>
+        <span class="fontsize__pct" id="fontPct" dir="ltr">100%</span>
+        <button type="button" id="fontUp" dir="ltr" aria-label="تكبير الخط">A+</button>
+      </div>
+      <div class="tool-group themes" role="group" aria-label="المظهر">
+        <button type="button" data-theme-btn="light" aria-pressed="true" title="نهاري" aria-label="الوضع النهاري">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button type="button" data-theme-btn="paper" aria-pressed="false" title="ورقي" aria-label="الوضع الورقي">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </button>
+        <button type="button" data-theme-btn="dark" aria-pressed="false" title="ليلي" aria-label="الوضع الليلي">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+      <button type="button" class="print-btn" id="printBtn">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>طباعة / PDF</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="page-head">
+    <p class="eyebrow"><span>سياسة النشر</span><span class="eyebrow__line" aria-hidden="true"></span></p>
+    <h1>التصحيح وحق الرد</h1>
+    <p class="page-head__lead">لكل من نُشر عنه ملف في المرصد حق الرد، ولكل قارئ حق التصحيح. والسياسة واحدة: ما يُنشر يُصحح في موضعه، بالحجم نفسه، وبتاريخه.</p>
+  </div>
+</div>
+
+<div class="container page-body">
+
+  <section class="section">
+    <div class="section__head"><h2>المبدأ</h2><span class="section__num">01 §</span></div>
+    <div class="statement">
+      <p>التصحيح يُنشر في نفس المكان، وبنفس الحجم.</p>
+    </div>
+    <p class="prose" style="margin-top:24px">لا حاشية في صفحة فرعية، ولا سطر بخط صغير في آخر الملف، ولا حذف بصمت. التصحيح يأخذ موضعه في النص نفسه، وبالخط نفسه، ويقرأه القارئ الذي قرأ الخطأ. وإذا كان الخطأ في عنوان أو في رقم داخل جدول، صُحح العنوان والرقم في مكانهما، لا في تعليق أسفل الصفحة.</p>
+  </section>
+
+  <section class="section">
+    <div class="section__head"><h2>كيف يرسل صاحب الملف ردّه</h2><span class="section__num">02 §</span></div>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>يكتب إلى خانة التواصل.</h3>
+          <p>يُرسل الرد إلى العنوان المعلن في نهاية هذه الصفحة، ويذكر فيه اسم الملف، ورقم البند أو عنوان القسم الذي يرد عليه.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>يحدد موضع الاعتراض.</h3>
+          <p>الرد المقبول يحدد ما يعترض عليه: البند، والجملة، والمصدر الذي يرى أنه يخالف ما كُتب. والاعتراض على الحكم كله بلا موضع محدد يصعب نشره في موضعه.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>يرفق مصدره.</h3>
+          <p>نص منشور، أو تسجيل بتوقيته، أو إحالة إلى صفحة بعينها. والرد الذي لا مصدر معه يُنشر كتعليق لصاحبه، ولا يغيّر الحكم.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>يُثبت الرد في الملف.</h3>
+          <p>يُنشر الرد داخل الملف في القسم الذي يخصه، مع تاريخه واسم صاحبه، ولا يُنشر مختصرًا ولا معاد الصياغة. وإن طلب صاحبه نشر نصه كاملًا، نُشر كاملًا.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <div class="section__head"><h2>مدة الرد</h2><span class="section__num">03 §</span></div>
+    <p class="prose">مدة الرد أربعة عشر يومًا، تبدأ من تاريخ نشر الملف، أو من تاريخ وصول الرد إن جاء بعدها. وتُعلن النتيجة في الملف نفسه خلال المدة نفسها: تصحيح، أو توضيح، أو بقاء الحكم مع ذكر سببه.</p>
+    <p class="prose">وإذا انقضت المدة بلا رد، يُذكر ذلك في الملف بأن المدة انقضت ولم يصل رد. ولا يُفهم السكوت إقرارًا، ولا يُستدل به على شيء.</p>
+  </section>
+
+  <section class="section">
+    <div class="section__head"><h2>كيف ننشر التصحيح</h2><span class="section__num">04 §</span></div>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>في نفس الموضع.</h3>
+          <p>يُعدَّل النص في مكانه داخل الملف، لا في ملحق منفصل ولا في صفحة تصحيحات مستقلة.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>وبالحجم نفسه.</h3>
+          <p>الجملة المصححة تأخذ الخط والحجم والموضع الذي كان للجملة الخطأ، لا أصغر ولا بهامش ولا بلون باهت.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>وبالتاريخ.</h3>
+          <p>يُذكر أسفل الملف سطر تصحيحات: ما كان مكتوبًا، وما صار إليه، وتاريخ التعديل. ويبقى أثر النص السابق في السجل، لأن القارئ يحتاج أن يعرف ما تغيّر.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>وبلا حذف خفي.</h3>
+          <p>لا يُحذف بند ولا يُسحب رابط ولا يُغيَّر رقم إلا ومعه في سجل التصحيحات ما يفسر التغيير. والتغيير الذي لا يُذكر هو خطأ جديد.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <div class="section__head"><h2>إذا وجدت خطأً في هذا الموقع</h2><span class="section__num">05 §</span></div>
+    <p class="prose">اكتب إلينا في خانة التواصل، واذكر الصفحة والجملة، والمصدر الذي يخالفها إن كان لديك. كل خطأ يُراجع ويُصحح في موضعه، ويُشكر من دلّ عليه إن أراد أن يُذكر اسمه.</p>
+  </section>
+
+  <section class="section">
+    <div class="section__head"><h2>التواصل</h2><span class="section__num">06 §</span></div>
+    <!-- نموذج حق الرد (Google Form): يُوضع رابط النموذج هنا قبل النشر، ويُربط بالزر أدناه.
+         form_url = ""   ← فاضي عن قصد. يُستكمل عندما يجهز النموذج.
+         لا يُنشر بريد شخصي ولا رقم هاتف في أي صفحة. -->
+    <div class="pending">
+      <p class="pending__label">نموذج الرد: يُستكمل قبل النشر</p>
+      <p>الرد يكون عبر نموذج على هذه الصفحة، والردود تُراجع وتُنشر في موضعها داخل الملف. الزر في موضعه أدناه، ويُربط بالنموذج قبل النشر.</p>
+      <p class="pending__btn"><span class="btn btn--primary is-pending" role="link" aria-disabled="true">أرسل ردك في النموذج</span></p>
+    </div>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="site-footer__title">المرصد</p>
+    <p class="site-footer__meta">نفحص ما يُقال، وننشر ما يثبت.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المنهج · المرصد</title>
+<meta name="description" content="منهج المرصد: الأسئلة الثلاثة، ودرجات الإثبات الثلاث، وتصنيفات الحكم السبعة، وما لا نفعله، وكيف نتعامل مع خطأ في ملفاتنا.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+</head>
+<body id="top">
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html">المرصد</a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="manhaj.html" aria-current="page">المنهج</a>
+      <a href="index.html#files">الملفات</a>
+      <a href="tasheeh.html">التصحيح</a>
+    </nav>
+    <div class="tools">
+      <div class="tool-group fontsize" role="group" aria-label="حجم الخط">
+        <button type="button" id="fontDown" dir="ltr" aria-label="تصغير الخط">A−</button>
+        <span class="fontsize__pct" id="fontPct" dir="ltr">100%</span>
+        <button type="button" id="fontUp" dir="ltr" aria-label="تكبير الخط">A+</button>
+      </div>
+      <div class="tool-group themes" role="group" aria-label="المظهر">
+        <button type="button" data-theme-btn="light" aria-pressed="true" title="نهاري" aria-label="الوضع النهاري">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button type="button" data-theme-btn="paper" aria-pressed="false" title="ورقي" aria-label="الوضع الورقي">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </button>
+        <button type="button" data-theme-btn="dark" aria-pressed="false" title="ليلي" aria-label="الوضع الليلي">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+      <button type="button" class="print-btn" id="printBtn">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>طباعة / PDF</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="page-head">
+    <p class="eyebrow"><span>كيف نعمل</span><span class="eyebrow__line" aria-hidden="true"></span></p>
+    <h1>المنهج</h1>
+    <p class="page-head__lead">المنهج ليس بندًا في التذييل، بل هو الملف كله. كل حكم في المرصد يمر بالأسئلة الثلاثة بالترتيب، ويُسند إلى درجة إثبات معلنة، ويُصنّف بتصنيف واحد واضح. وما لا يصح فحصه، يُقال إنه لا يصح فحصه.</p>
+  </div>
+</div>
+
+<div class="container page-body">
+
+  <section class="section">
+    <div class="section__head"><h2>الأسئلة الثلاثة</h2><span class="section__num">01 §</span></div>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>هل قالها؟</h3>
+          <p>الشرط الأول أن يوجد نص منشور بالحرف، أو تسجيل مسموع موثق بتوقيته ورابطه. ولا تُنسب إلى أحد دعوى بلا أحدهما. وإن لم يوجد نص، فالدعوى تُقيَّم كما تُتداول في المنشورات والمناظرات، ويُقال في الملف صراحةً إنها بلا نص.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>هل نقل مصدره؟</h3>
+          <p>الشرط الثاني أن يُفتح المصدر المسمى نفسه. يُقارن اللفظ باللفظ، والرقم بالرقم، والموضع بالموضع. أكثر ما يسقط في هذا الباب لا يحتاج تخصصًا علميًا، بل ورقة تُفتح وصفحة تُقرأ. وإذا كانت الإحالة دقيقة والنص غائبًا، فذلك أخطر من إحالة غامضة.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>هل تلزم الدلالة؟</h3>
+          <p>الشرط الثالث أن تلزم الدعوى العلمية من اللفظ. اللفظ قد يحتمل المعنى، والسؤال هل يحتمله على وجه يجعله دليلًا. الاحتمال اللغوي وحده ليس إثباتًا، وإضافة المعنى إلى النص هي موضع الحكم لا موضع الإنكار.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <div class="section__head"><h2>درجات الإثبات</h2><span class="section__num">02 §</span></div>
+    <p class="prose">الدرجة هنا تصف نوع المصدر لا قوة الدعوى: نصّ منشور، أو وصف فيديو، أو لا نص. وهي التي تحدد ما يجوز أن يُقال في البند. ولا يُحكم على النقل بلا نص. والملف المنشور لا يحمل «درجة ثقة» لكل بند، لأن الدرجة المنخفضة تترك في الملف دعوى لا يستطيع أحد التحقق منها: ما لم يستوفِ الشرط يُخرج، ولا تُخفَّض درجته.</p>
+    <ol class="triad" style="margin-top:28px">
+      <li>
+        <span class="triad__n">الدرجة الأولى</span>
+        <h3>نص منشور</h3>
+        <p>اللفظ مكتوب في كتاب أو مقال أو منشور، ويُنقد نصه وإحالاته بالحرف. هذه الدرجة وحدها تسمح بالحكم على أمانة النقل.</p>
+      </li>
+      <li>
+        <span class="triad__n">الدرجة الثانية</span>
+        <h3>وصف فيديو</h3>
+        <p>المضمون موثق برابط وتوقيت، لكن اللفظ تفريغ آلي أو صياغة ناقلة. تُنسب الدعوى بالمعنى، ولا يُنسب إليه لفظ عربي بالحرف.</p>
+      </li>
+      <li>
+        <span class="triad__n">الدرجة الثالثة</span>
+        <h3>لا نص</h3>
+        <p>لا نص ولا نقل موثوق. لا تُنسب الدعوى إلى أحد، وتُقيَّم كما تُتداول، ويُذكر في الملف أنها بلا نص، ولا يُبنى عليها حكم في النقل.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <div class="section__head"><h2>تصنيفات الحكم</h2><span class="section__num">03 §</span></div>
+    <p class="prose">ثمانية تصنيفات، ويُختار لكل بند واحد منها. التصنيف يصف الخلل في الادعاء أو في نقله، ولا يصف صاحبه.</p>
+    <dl class="defs" style="margin-top:26px">
+      <div class="def">
+        <dt>خطأ مادي</dt>
+        <dd>رقم أو نسبة أو ترتيب يخالف المصدر الذي يُستشهد به. يُفحص بفتح المصدر، لا بالخبرة العلمية.</dd>
+      </div>
+      <div class="def">
+        <dt>حذف يغيّر المعنى</dt>
+        <dd>يُنقل النص داخل علامات تنصيص وقد حُذف منه قيد أو شطر، فيتغير المعنى الذي يفهمه القارئ، ويبقى النقل في صورة نقل أمين.</dd>
+      </div>
+      <div class="def">
+        <dt>اقتباس لا وجود له</dt>
+        <dd>عبارة تُنسب بالحرف إلى متن لا يحتويها. أخطر الأنواع، لأن الإحالة تكون دقيقة، فيثق القارئ بما ليس في المصدر.</dd>
+      </div>
+      <div class="def">
+        <dt>تحميل في دلالة النص</dt>
+        <dd>اللفظ يحتمل المعنى، والدعوى العلمية لا تلزمه. الإشكال في الدلالة المضافة، لا في اللفظ نفسه.</dd>
+      </div>
+      <div class="def">
+        <dt>إحالة إلى غير موضعها</dt>
+        <dd>الإحالة تشير إلى كتاب أو مقال أو فصل، والعبارة ليست فيه. وهذا عيب في الإسناد وحده، ولا يقول شيئًا في صحة الرأي نفسه من عدمها.</dd>
+      </div>
+      <div class="def">
+        <dt>اختيار انتقائي</dt>
+        <dd>يُختار معنى من معانٍ عدة، أو رأي من آراء، ويُقدَّم كأنه الأصل أو الإجماع، مع وجود غيره في المصدر نفسه.</dd>
+      </div>
+      <div class="def">
+        <dt>علم متغير</dt>
+        <dd>دعوى تُبنى على وصف علمي قابل للتغير، فيسقط الحكم بسقوط الوصف لا بسقوط النص. ولهذا يُفصل بين ما يقوله النص وما يقوله العلم اليوم.</dd>
+      </div>
+      <div class="def">
+        <dt>لا إشكال</dt>
+        <dd>الدعوى توافق النص ولا تحميل فيها. تُذكر كما تُذكر الأخطاء، لأن الملف يقيس أمانة النقل لا يبني حكمًا مسبقًا.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="section">
+    <div class="section__head"><h2>ما لا نفعله</h2><span class="section__num">04 §</span></div>
+    <dl class="defs">
+      <div class="def">
+        <dt>لا نسبة نية</dt>
+        <dd>لا نقول إن أحدًا تعمّد. الحكم على ما نُشر، لا على ما في النفس، ولا يوجد في ملفاتنا ما يقيس القصد.</dd>
+      </div>
+      <div class="def">
+        <dt>لا وصف شخصي</dt>
+        <dd>لا نقد للشكل ولا للأسلوب ولا للانتماء. الوصف الشخصي يُضعف الحجة ولا يثبت شيئًا، ويصرف القارئ عن السؤال الذي جاء من أجله.</dd>
+      </div>
+      <div class="def">
+        <dt>الحكم على الادعاء لا على الشخص</dt>
+        <dd>الدعوى تُقاس بمصدرها. والشخص يُترك لما يقوله في موضعه، وله حق الرد في الملف نفسه.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="section">
+    <div class="section__head"><h2>خطأ في ملفاتنا</h2><span class="section__num">05 §</span></div>
+    <p class="prose">الملف ليس حكمًا نهائيًا، والخطأ فيه وارد كغيره. وإذا ظهر خطأ في ملف من ملفاتنا، يُصحح في موضعه وبنفس الحجم، ويُذكر في سجل التصحيحات ما كان مكتوبًا وما صار إليه وتاريخ التعديل. ولا يُحذف شيء بصمت، ولا يُنقل التصحيح إلى صفحة فرعية أو حاشية صغيرة.</p>
+    <div class="statement" style="margin-top:26px">
+      <p>التصحيح يُنشر في نفس المكان، وبنفس الحجم.</p>
+      <p><a href="tasheeh.html">سياسة التصحيح وحق الرد</a></p>
+    </div>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="site-footer__title">المرصد</p>
+    <p class="site-footer__meta">نفحص ما يُقال، وننشر ما يثبت.</p>
+  </div>
+</footer>
+
+</body>
+</html>
