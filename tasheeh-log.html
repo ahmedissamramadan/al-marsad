@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>المرصد · سجل التصحيحات</title>
+<meta name="description" content="سجل مفتوح بكل تصحيح في المرصد: التاريخ، والصفحة، والبند، والسبب، ومين بلّغ، ورابط التعديل.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<style>
+/* ============================================================
+   الخريطة · تصور واحد (kharita.html)
+   ============================================================ */
+.kmap{border:1px solid var(--line);background:var(--card);padding:30px 26px 26px}
+.kmap__hub{text-align:center;border-bottom:1px solid var(--line);padding:0 0 22px}
+.kmap__hub-k{margin:0 0 6px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--red)}
+.kmap__hub-t{margin:0;font-family:var(--font-display);font-size:26px;font-weight:650;line-height:1.3}
+.kmap__hub-s{margin:10px auto 0;max-width:52ch;font-size:13px;line-height:1.8;color:var(--ink-2)}
+.kmap__rail{display:grid;grid-template-columns:repeat(3,1fr);height:34px;position:relative}
+.kmap__rail::before{content:"";position:absolute;top:0;right:0;left:0;height:1px;background:var(--line)}
+.kmap__rail span{position:relative}
+.kmap__rail span::before{content:"";position:absolute;top:0;right:50%;width:1px;height:34px;background:var(--line)}
+.kmap__branches{display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px}
+.kmap__branch{border-top:1px solid var(--red);padding:18px 0 0}
+.kmap__num{margin:0 0 8px;font-size:11.5px;font-weight:500;letter-spacing:.02em;color:var(--ink-2)}
+.kmap__title{margin:0 0 6px;font-family:var(--font-display);font-size:22px;font-weight:650;line-height:1.3}
+.kmap__title a{color:inherit;text-decoration:none;border-bottom:2px solid var(--red)}
+.kmap__count{margin:0 0 12px;font-size:12.5px;color:var(--red);font-weight:500}
+.kmap__what{margin:0 0 16px;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+.kmap__list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.kmap__list li{border-bottom:1px solid var(--line);padding:11px 0}
+.kmap__list a{display:block;font-size:14px;font-weight:600;line-height:1.6;color:var(--ink);text-decoration:none}
+.kmap__list a:hover,.kmap__list a:focus-visible{color:var(--red)}
+.kmap__list span{display:block;margin-top:3px;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.kmap__list--tight{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;border-top:1px solid var(--line)}
+.kmap__list--tight li{border-bottom:1px solid var(--line);padding:9px 0}
+.kmap__list--tight a{font-size:13px;font-weight:500}
+.kmap__link{margin:14px 0 0;font-size:13px}
+.kmap__link a{color:var(--red);text-decoration:none;font-weight:500}
+.kmap__rel{margin:30px 0 0;border-top:1px solid var(--line);padding:20px 0 0}
+.kmap__rel-t{margin:0 0 12px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--red)}
+.kmap__rel-list{list-style:none;margin:0;padding:0}
+.kmap__rel-list li{position:relative;margin:0 0 12px;padding-inline-start:18px;font-size:13.5px;line-height:1.9;color:var(--ink-2)}
+.kmap__rel-list li::before{content:"←";position:absolute;inset-inline-start:0;top:0;color:var(--red);font-size:12px}
+.kmap__rel-list b{color:var(--ink);font-weight:600}
+@media (max-width:860px){
+  .kmap{padding:22px 16px 20px}
+  .kmap__branches{grid-template-columns:1fr;gap:0}
+  .kmap__branch{margin-bottom:22px}
+  .kmap__branch:last-child{margin-bottom:0}
+  .kmap__rail{display:none}
+  .kmap__hub-t{font-size:22px}
+}
+
+/* ============================================================
+   سجل التصحيحات · tasheeh-log.html
+   ============================================================ */
+.loglist{border-top:1px solid var(--red)}
+.logrow{border-bottom:1px solid var(--line);padding:22px 0 20px}
+.logrow__date{margin:0 0 7px;font-size:11.5px;font-weight:500;letter-spacing:.02em;color:var(--red)}
+.logrow__item{margin:0 0 12px;font-family:var(--font-body);font-size:16px;font-weight:600;line-height:1.6}
+.logrow__fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px;margin:0}
+.logrow__fields div{margin:0}
+.logrow__fields dt{margin:0 0 3px;font-size:11px;color:var(--ink-2);letter-spacing:.02em}
+.logrow__fields dd{margin:0;font-size:13.5px;line-height:1.85}
+@media (max-width:640px){
+  .logrow{padding:18px 0 16px}
+  .logrow__fields{grid-template-columns:1fr;gap:10px}
+}
+
+/* ناڤ الموبايل: تسعة عناصر مش بتسع في صف واحد، فالصف بيتسحب أفقيًا بدل ما العنصر الأخير يتقص */
+@media (max-width:1000px){
+  .site-nav{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}
+  .site-nav::-webkit-scrollbar{display:none}
+  .site-nav a{flex:0 0 auto;white-space:nowrap}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html">المرصد</a>
+        <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="kharita.html">الخريطة</a>
+      <a href="mawaqif.html">المواقف</a>
+      <a href="adyan.html">الديانات</a>
+      <a href="zaman.html">الخط الزمني</a>
+      <a href="manhaj.html">المنهج</a>
+      <a href="tasheeh.html">التصحيح</a>
+      <a href="search.html">بحث</a>
+    </nav>
+    <div class="tools">
+      <div class="tool-group fontsize" role="group" aria-label="حجم الخط">
+        <button type="button" id="fontDown" dir="ltr" aria-label="تصغير الخط">A−</button>
+        <span class="fontsize__pct" id="fontPct" dir="ltr">100%</span>
+        <button type="button" id="fontUp" dir="ltr" aria-label="تكبير الخط">A+</button>
+      </div>
+      <div class="tool-group themes" role="group" aria-label="المظهر">
+        <button type="button" data-theme-btn="light" aria-pressed="true" title="نهاري" aria-label="الوضع النهاري">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button type="button" data-theme-btn="paper" aria-pressed="false" title="ورقي" aria-label="الوضع الورقي">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </button>
+        <button type="button" data-theme-btn="dark" aria-pressed="false" title="ليلي" aria-label="الوضع الليلي">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+      <button type="button" class="print-btn" id="printBtn">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>طباعة / PDF</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+<div class="container">
+  <div class="page-head">
+    <p class="eyebrow"><span>سجل مفتوح · من أول نشر</span><span class="eyebrow__line" aria-hidden="true"></span></p>
+    <h1>سجل التصحيحات</h1>
+    <p class="page-head__lead">كل تصحيح اتعمل في الموقع، بتاريخه، والصفحة والبند اللي اتصلح، وسببه، ومين بلّغ عنه لو معروف. السجل بيبدأ من أول نشر، وبيتكتب فيه اللي حصل فعلًا، مش اللي كان المفروض يحصل. ومفيش تصحيح بيتشال منه سطر بعد كده.</p>
+  </div>
+</div>
+
+<div class="container page-body">
+
+  <section class="section">
+    <div class="section__head"><h2>التصحيحات</h2><span class="section__num">٠١ §</span></div>
+    <div class="loglist">
+      <article class="logrow">
+        <p class="logrow__date">٢٥ ديسمبر ٢٠٢٦ · ٠٤:٥٤</p>
+        <h3 class="logrow__item">جملة في «المنهج والقاعدة»</h3>
+        <dl class="logrow__fields">
+          <div><dt>الصفحة</dt><dd>manhaj.html</dd></div>
+          <div><dt>السبب</dt><dd>العدد المذكور في الجملة ما طابق عدد التصنيفات في الملف.</dd></div>
+          <div><dt>اللي بلّغ</dt><dd>الفحص الداخلي</dd></div>
+          <div><dt>التعديل</dt><dd><a class="src-link" href="https://github.com/ahmedissamramadan/al-marsad/commit/4ff9357" target="_blank" rel="noopener noreferrer">4ff9357</a></dd></div>
+        </dl>
+      </article>
+      <article class="logrow">
+        <p class="logrow__date">٢٥ ديسمبر ٢٠٢٦ · ٠٥:٠٠</p>
+        <h3 class="logrow__item">تخطيط الجوال</h3>
+        <dl class="logrow__fields">
+          <div><dt>الصفحة</dt><dd>الصفحات الأربعة</dd></div>
+          <div><dt>السبب</dt><dd>هوامش ضيقة ومحتوى بيخرج عن الشاشة على الموبايل. التعديل في التخطيط فقط، بلا تغيير في أي نص.</dd></div>
+          <div><dt>اللي بلّغ</dt><dd>الفحص الداخلي</dd></div>
+          <div><dt>التعديل</dt><dd><a class="src-link" href="https://github.com/ahmedissamramadan/al-marsad/commit/1cf660a" target="_blank" rel="noopener noreferrer">1cf660a</a></dd></div>
+        </dl>
+      </article>
+      <article class="logrow">
+        <p class="logrow__date">٢٥ ديسمبر ٢٠٢٦ · ٠٥:٣٩</p>
+        <h3 class="logrow__item">ملف مكرر بالخطأ</h3>
+        <dl class="logrow__fields">
+          <div><dt>الصفحة</dt><dd>example.html</dd></div>
+          <div><dt>السبب</dt><dd>الرفع عبر واجهة جيت هَب أنشأ ملفًا باسم جديد بدل استبدال الملف، فبقيت نسختان. اتحذف المكرر ورجع الاسم الأصلي.</dd></div>
+          <div><dt>اللي بلّغ</dt><dd>الفحص الداخلي</dd></div>
+          <div><dt>التعديل</dt><dd><a class="src-link" href="https://github.com/ahmedissamramadan/al-marsad/commit/d949a94" target="_blank" rel="noopener noreferrer">d949a94</a></dd></div>
+        </dl>
+      </article>
+      <article class="logrow">
+        <p class="logrow__date">٢٥ ديسمبر ٢٠٢٦ · ٠٦:٣٩</p>
+        <h3 class="logrow__item">أقسام الصفحات ما كانتش بتظهر</h3>
+        <dl class="logrow__fields">
+          <div><dt>الصفحة</dt><dd>site.js</dd></div>
+          <div><dt>السبب</dt><dd>كلاس .reveal بيخفي القسم لحد ما site.js يضيف is-in، والملف ما كانش بيضيفه. النتيجة: أقسام صفحة المثال مخفية بالكامل. الإصلاح: مراقبة ظهور القسم، وبديل بعد ١٫٥ ثانية.</dd></div>
+          <div><dt>اللي بلّغ</dt><dd>الفحص الداخلي</dd></div>
+          <div><dt>التعديل</dt><dd><a class="src-link" href="https://github.com/ahmedissamramadan/al-marsad/commit/f6bef97" target="_blank" rel="noopener noreferrer">f6bef97</a></dd></div>
+        </dl>
+      </article>
+      <article class="logrow">
+        <p class="logrow__date">٢٥ ديسمبر ٢٠٢٦ · ٠٧:٠٤</p>
+        <h3 class="logrow__item">المحتوى خارج الحاوية</h3>
+        <dl class="logrow__fields">
+          <div><dt>الصفحة</dt><dd>example.html</dd></div>
+          <div><dt>السبب</dt><dd>الصفحة ما كانتش ملفوفة في .container.reader، فالعرض الرئيسي خرج عن الحاوية على ١٤٤٠ و٣٩٠. اتلفّت الصفحة واتضاف فهرس جانبي.</dd></div>
+          <div><dt>اللي بلّغ</dt><dd>الفحص الداخلي</dd></div>
+          <div><dt>التعديل</dt><dd><a class="src-link" href="https://github.com/ahmedissamramadan/al-marsad/commit/c060c5b" target="_blank" rel="noopener noreferrer">c060c5b</a></dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head"><h2>تصحيحات خارج سجل الموقع</h2><span class="section__num">٠٢ §</span></div>
+    <p class="prose">تصحيحان اتعملوا في ملف هيثم طلعت قبل نشر الموقع، ومكانهم سجل الملف نفسه مش سجل الموقع: تصحيح المرجع الصيني، وتصحيح جملة نُسبت إلى <bdi>Scientific Reports</bdi>. ما أدرجتهم هنا بكوميت لأنهم مش في تاريخ هذا الريبو، وما بحوّلهمش لسطر في سجل الموقع من غير ما أشوف أثرهم بنفسي.</p>
+  </section>
+
+  <section class="section">
+    <div class="section__head"><h2>إزاي تبعت تصحيح</h2><span class="section__num">٠٣ §</span></div>
+    <div class="statement">
+      <p>لو لقيت جملة بلا أصل، أو اقتباس مش في مصدره، ابعت الاقتباس وموضعه في الصفحة. التصحيح بيتنشر في نفس المكان وبنفس الحجم، وبيتسجل هنا بتاريخه.</p>
+      <p><a class="btn btn--primary" href="tasheeh.html">صفحة التصحيح وحق الرد</a></p>
+    </div>
+  </section>
+
+</div>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="site-footer__title">المرصد</p>
+    <p class="site-footer__meta">نفحص ما يُقال، وننشر ما يثبت.</p>
+  </div>
+</footer>
+
+</body>
+</html>
