@@ -162,8 +162,8 @@
         <dd>عنوان كل صفحة، والقسم اللي تتبعه، وكل عنوان فرعي جواها. النتيجة بتوريك الصفحة والقسم قبل السطر.</dd>
       </div>
       <div class="def">
-        <dt>٢ · الاقتباسات والمصادر</dt>
-        <dd>نصوص الاقتباسات زي ما هي في الصفحة، وأسطر المصادر اللي تحتها، فتقدر توصل من كلمة في اقتباس لصفحتها في خطوة.</dd>
+        <dt>٢ · الاقتباسات والمصادر ومتن الصفحات</dt>
+        <dd>نصوص الاقتباسات زي ما هي في الصفحة، وأسطر المصادر اللي تحتها، ومتن الفقرات كامل، فتقدر توصل من كلمة في اقتباس أو في فقرة لصفحتها في خطوة.</dd>
       </div>
       <div class="def">
         <dt>٣ · مش بيدوّر في إيه</dt>
@@ -262,8 +262,12 @@
     return n;
   }
 
-  var WEIGHT = { 'عنوان': 0, 'اقتباس': 1, 'مصدر': 2, 'نص': 3 };
-  var QUOTES_SHOWN = 3;
+  var WEIGHT = { 'عنوان': 0, 'وصف': 1, 'اقتباس': 2, 'مصدر': 3, 'نص': 4 };
+  var SHOWN_PER_KIND = 3;
+
+  function kindLabel(k) {
+    return k === 'نص' ? 'فقرة' : k;
+  }
 
   function clip(s, n) {
     s = s || '';
@@ -271,21 +275,32 @@
     return s;
   }
 
-  function pageFirstLine(p) {
-    var i, r;
-    for (i = 0; i < INDEX.length; i++) {
-      r = INDEX[i].r;
-      if (r.p === p && r.x) return r.x;
+  // نافذة ٢٥٠ حرفًا حوالين أول ظهور لكلمة البحث، مش أول النص
+  function around(text, tokens, n) {
+    text = text || '';
+    n = n || 250;
+    if (text.length <= n) return text;
+    var pos = -1, i, rx, m;
+    for (i = 0; i < tokens.length; i++) {
+      rx = rxFor(tokens[i]);
+      if (!rx) continue;
+      rx.lastIndex = 0;
+      m = rx.exec(text);
+      if (m && (pos === -1 || m.index < pos)) pos = m.index;
     }
-    return '';
+    if (pos === -1) return clip(text, n);
+    var start = pos - 90;
+    if (start + n > text.length) start = text.length - n;
+    if (start < 0) start = 0;
+    return (start > 0 ? '… ' : '') + text.slice(start, start + n) + (start + n < text.length ? ' …' : '');
   }
 
   function lineCard(rec, body, tokens, hiddenGroup) {
     return '<a class="search__hit" href="' + rec.p + (rec.a ? '#' + rec.a : '') + '"' +
       (hiddenGroup === null ? '' : ' hidden data-g="' + hiddenGroup + '"') + '>' +
-      '<span class="search__kind">' + esc(rec.k) + '</span>' +
-      '<span class="search__page">' + esc(rec.t) + (rec.h && rec.k !== 'عنوان' ? ' · ' + esc(rec.h) : '') + '</span>' +
-      '<span class="search__text">' + highlight(clip(body, 210), tokens) + '</span>' +
+      '<span class="search__kind">' + esc(kindLabel(rec.k)) + '</span>' +
+      '<span class="search__page" dir="auto">' + esc(rec.t) + (rec.h && rec.k !== 'عنوان' ? ' · ' + esc(rec.h) : '') + '</span>' +
+      '<span class="search__text" dir="auto">' + highlight(around(body, tokens, 250), tokens) + '</span>' +
       '</a>';
   }
 
@@ -313,7 +328,7 @@
         score += pos;
       }
       if (!ok) continue;
-      hits.push({ rec: rec, score: (WEIGHT[rec.r.k] || 3) * 100000 + score });
+      hits.push({ rec: rec, score: (WEIGHT[rec.r.k] || 5) * 100000 + score });
     }
     hits.sort(function (a, b) { return a.score - b.score; });
 
@@ -323,7 +338,7 @@
       return;
     }
 
-    // تجميع النتائج على الصفحات: الصفحة أولًا، وتحتها اقتباساتها
+    // تجميع النتائج على الصفحات: الصفحة أولًا، وبعدها اقتباساتها، وبعدها فقراتها
     var groups = [], byPage = {}, g, p;
     for (i = 0; i < hits.length; i++) {
       p = hits[i].rec.r.p;
@@ -332,7 +347,7 @@
       g.hits.push(hits[i]);
     }
 
-    var html = '', gi, titleHit, bestHit, r, ctx, href, quotes, hidden, label;
+    var html = '', gi, titleHit, bestHit, r, ctx, href, kids, hidden, hid, label;
     for (gi = 0; gi < groups.length; gi++) {
       g = groups[gi];
       titleHit = null;
@@ -347,34 +362,38 @@
       ctx = '';
       if (bestHit) ctx = bestHit.rec.r.x || bestHit.rec.r.h;
       if (!ctx && titleHit) ctx = titleHit.rec.r.x || '';
-      if (!ctx) ctx = pageFirstLine(g.p);
       r = (titleHit || g.hits[0]).rec.r;
       href = (titleHit || !bestHit || !bestHit.rec.r.a) ? g.p : g.p + '#' + bestHit.rec.r.a;
       html += '<a class="search__hit" href="' + href + '">' +
         '<span class="search__kind">صفحة</span>' +
-        '<span class="search__page">' + esc(r.t) + (r.s ? ' · ' + esc(r.s) : '') + '</span>' +
-        (ctx ? '<span class="search__text">' + highlight(clip(ctx, 210), tokens) + '</span>' : '') +
+        '<span class="search__page" dir="auto">' + esc(r.t) + (r.s ? ' · ' + esc(r.s) : '') + '</span>' +
+        (ctx ? '<span class="search__text" dir="auto">' + highlight(around(ctx, tokens, 250), tokens) + '</span>' : '') +
         '</a>';
 
-      quotes = [];
-      for (i = 0; i < g.hits.length; i++) {
-        if (g.hits[i] === titleHit) continue;
-        if (g.hits[i].rec.r.k !== 'اقتباس') continue;
-        if (bestHit && g.hits[i] === bestHit) continue;
-        quotes.push(g.hits[i]);
-      }
-      for (i = 0; i < quotes.length && i < QUOTES_SHOWN; i++) {
-        r = quotes[i].rec.r;
-        html += lineCard(r, r.x || r.h, tokens, null);
-      }
-      if (quotes.length > QUOTES_SHOWN) {
-        hidden = quotes.length - QUOTES_SHOWN;
-        for (i = QUOTES_SHOWN; i < quotes.length; i++) {
-          r = quotes[i].rec.r;
-          html += lineCard(r, r.x || r.h, tokens, gi);
+      // الاقتباسات ثم الفقرات، ٣ من كل نوع، والباقي ورا زرار
+      for (var pass = 0; pass < 2; pass++) {
+        kids = [];
+        for (i = 0; i < g.hits.length; i++) {
+          if (g.hits[i] === titleHit || g.hits[i] === bestHit) continue;
+          r = g.hits[i].rec.r;
+          if (pass === 0 ? r.k !== 'اقتباس' : r.k !== 'نص') continue;
+          kids.push(g.hits[i]);
         }
-        label = 'باقي الاقتباسات (' + hidden + ')';
-        html += '<button type="button" class="search__more" data-more="' + gi + '" aria-expanded="false">' + label + '</button>';
+        if (!kids.length) continue;
+        hid = gi + (pass === 0 ? ':q' : ':p');
+        for (i = 0; i < kids.length && i < SHOWN_PER_KIND; i++) {
+          r = kids[i].rec.r;
+          html += lineCard(r, r.x || r.h, tokens, null);
+        }
+        if (kids.length > SHOWN_PER_KIND) {
+          hidden = kids.length - SHOWN_PER_KIND;
+          for (i = SHOWN_PER_KIND; i < kids.length; i++) {
+            r = kids[i].rec.r;
+            html += lineCard(r, r.x || r.h, tokens, hid);
+          }
+          label = (pass === 0 ? 'باقي الاقتباسات (' : 'باقي الفقرات (') + hidden + ')';
+          html += '<button type="button" class="search__more" data-more="' + hid + '" aria-expanded="false">' + label + '</button>';
+        }
       }
     }
 
@@ -382,6 +401,17 @@
       ' في ' + plural(groups.length, 'صفحة واحدة', 'صفحتين', 'صفحات');
     out.innerHTML = html;
   }
+
+  out.addEventListener('click', function (e) {
+    var b = e.target;
+    while (b && b !== out && !(b.tagName === 'BUTTON' && b.getAttribute('data-more') !== null)) b = b.parentNode;
+    if (!b || b === out) return;
+    var gi = b.getAttribute('data-more');
+    var nodes = out.querySelectorAll('[data-g="' + gi + '"]');
+    for (var k = 0; k < nodes.length; k++) nodes[k].removeAttribute('hidden');
+    b.setAttribute('aria-expanded', 'true');
+    if (b.parentNode) b.parentNode.removeChild(b);
+  });
 
   input.addEventListener('input', function () {
     clearTimeout(TIMER);
@@ -392,16 +422,6 @@
     input.value = '';
     input.focus();
     run();
-  });
-  out.addEventListener('click', function (e) {
-    var b = e.target;
-    while (b && b !== out && !(b.tagName === 'BUTTON' && b.getAttribute('data-more') !== null)) b = b.parentNode;
-    if (!b || b === out) return;
-    var gi = b.getAttribute('data-more');
-    var nodes = out.querySelectorAll('[data-g="' + gi + '"]');
-    for (var k = 0; k < nodes.length; k++) nodes[k].removeAttribute('hidden');
-    b.setAttribute('aria-expanded', 'true');
-    if (b.parentNode) b.parentNode.removeChild(b);
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); }
