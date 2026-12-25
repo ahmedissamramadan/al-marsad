@@ -44,6 +44,105 @@
       <a href="tasheeh.html">التصحيح</a>
     </nav>
     <div class="tools">
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>المرصد · الخريطة</title>
+<meta name="description" content="خريطة المرصد في صورة واحدة: ثلاثة أقسام، وعدد مداخل كل قسم، والعلاقة بينها، ولينك كل مدخل.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<style>
+/* ============================================================
+   الخريطة · تصور واحد (kharita.html)
+   ============================================================ */
+.kmap{border:1px solid var(--line);background:var(--card);padding:30px 26px 26px}
+.kmap__hub{text-align:center;border-bottom:1px solid var(--line);padding:0 0 22px}
+.kmap__hub-k{margin:0 0 6px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--red)}
+.kmap__hub-t{margin:0;font-family:var(--font-display);font-size:26px;font-weight:650;line-height:1.3}
+.kmap__hub-s{margin:10px auto 0;max-width:52ch;font-size:13px;line-height:1.8;color:var(--ink-2)}
+.kmap__rail{display:grid;grid-template-columns:repeat(3,1fr);height:34px;position:relative}
+.kmap__rail::before{content:"";position:absolute;top:0;right:0;left:0;height:1px;background:var(--line)}
+.kmap__rail span{position:relative}
+.kmap__rail span::before{content:"";position:absolute;top:0;right:50%;width:1px;height:34px;background:var(--line)}
+.kmap__branches{display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px}
+.kmap__branch{border-top:1px solid var(--red);padding:18px 0 0}
+.kmap__num{margin:0 0 8px;font-size:11.5px;font-weight:500;letter-spacing:.02em;color:var(--ink-2)}
+.kmap__title{margin:0 0 6px;font-family:var(--font-display);font-size:22px;font-weight:650;line-height:1.3}
+.kmap__title a{color:inherit;text-decoration:none;border-bottom:2px solid var(--red)}
+.kmap__count{margin:0 0 12px;font-size:12.5px;color:var(--red);font-weight:500}
+.kmap__what{margin:0 0 16px;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+.kmap__list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.kmap__list li{border-bottom:1px solid var(--line);padding:11px 0}
+.kmap__list a{display:block;font-size:14px;font-weight:600;line-height:1.6;color:var(--ink);text-decoration:none}
+.kmap__list a:hover,.kmap__list a:focus-visible{color:var(--red)}
+.kmap__list span{display:block;margin-top:3px;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.kmap__list--tight{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;border-top:1px solid var(--line)}
+.kmap__list--tight li{border-bottom:1px solid var(--line);padding:9px 0}
+.kmap__list--tight a{font-size:13px;font-weight:500}
+.kmap__link{margin:14px 0 0;font-size:13px}
+.kmap__link a{color:var(--red);text-decoration:none;font-weight:500}
+.kmap__rel{margin:30px 0 0;border-top:1px solid var(--line);padding:20px 0 0}
+.kmap__rel-t{margin:0 0 12px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--red)}
+.kmap__rel-list{list-style:none;margin:0;padding:0}
+.kmap__rel-list li{position:relative;margin:0 0 12px;padding-inline-start:18px;font-size:13.5px;line-height:1.9;color:var(--ink-2)}
+.kmap__rel-list li::before{content:"←";position:absolute;inset-inline-start:0;top:0;color:var(--red);font-size:12px}
+.kmap__rel-list b{color:var(--ink);font-weight:600}
+@media (max-width:860px){
+  .kmap{padding:22px 16px 20px}
+  .kmap__branches{grid-template-columns:1fr;gap:0}
+  .kmap__branch{margin-bottom:22px}
+  .kmap__branch:last-child{margin-bottom:0}
+  .kmap__rail{display:none}
+  .kmap__hub-t{font-size:22px}
+}
+
+/* ============================================================
+   سجل التصحيحات · tasheeh-log.html
+   ============================================================ */
+.loglist{border-top:1px solid var(--red)}
+.logrow{border-bottom:1px solid var(--line);padding:22px 0 20px}
+.logrow__date{margin:0 0 7px;font-size:11.5px;font-weight:500;letter-spacing:.02em;color:var(--red)}
+.logrow__item{margin:0 0 12px;font-family:var(--font-body);font-size:16px;font-weight:600;line-height:1.6}
+.logrow__fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px;margin:0}
+.logrow__fields div{margin:0}
+.logrow__fields dt{margin:0 0 3px;font-size:11px;color:var(--ink-2);letter-spacing:.02em}
+.logrow__fields dd{margin:0;font-size:13.5px;line-height:1.85}
+@media (max-width:640px){
+  .logrow{padding:18px 0 16px}
+  .logrow__fields{grid-template-columns:1fr;gap:10px}
+}
+
+/* ناڤ الموبايل: تسعة عناصر مش بتسع في صف واحد، فالصف بيتسحب أفقيًا بدل ما العنصر الأخير يتقص */
+@media (max-width:1000px){
+  .site-nav{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}
+  .site-nav::-webkit-scrollbar{display:none}
+  .site-nav a{flex:0 0 auto;white-space:nowrap}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html">المرصد</a>
+        <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="kharita.html" aria-current="page">الخريطة</a>
+      <a href="mawaqif.html">المواقف</a>
+      <a href="adyan.html">الديانات</a>
+      <a href="zaman.html">الخط الزمني</a>
+      <a href="manhaj.html">المنهج</a>
+      <a href="tasheeh.html">التصحيح</a>
+      <a href="search.html">بحث</a>
+    </nav>
+    <div class="tools">
       <div class="tool-group fontsize" role="group" aria-label="حجم الخط">
         <button type="button" id="fontDown" dir="ltr" aria-label="تصغير الخط">A−</button>
         <span class="fontsize__pct" id="fontPct" dir="ltr">100%</span>
@@ -68,97 +167,106 @@
   </div>
 </header>
 
+
 <div class="container">
   <div class="page-head">
-    <p class="eyebrow"><span>الفهرس الأم · ثلاثة أقسام</span><span class="eyebrow__line" aria-hidden="true"></span></p>
+    <p class="eyebrow"><span>خريطة واحدة · ثلاثة أقسام</span><span class="eyebrow__line" aria-hidden="true"></span></p>
     <h1>الخريطة</h1>
-    <p class="page-head__lead">ثلاثة أقسام، ولكل قسم قالب مختلف لأن سؤاله مختلف. المواقف تُحاكم بالحجة، والديانات تُوثَّق بالتاريخ والنص، والخط الزمني يقف على نقاط التحول وثمنها. وفي الأقسام الثلاثة لا يقول لك الموقع أيها الصحيح.</p>
+    <p class="page-head__lead">الموقع كله في صورة واحدة: ثلاثة أقسام، وعدد مداخل كل قسم، والعلاقة بينها، ولينك كل مدخل. الأقسام مش ثلاث قوايم تحت بعض، بل ثلاثة طرق تدخل من واحد للآخر: السؤال، ثم الإجابة التاريخية عنه، ثم اللحظة اللي اتغير فيها السؤال نفسه.</p>
   </div>
 </div>
 
 <div class="container page-body">
 
-  <section class="section">
-    <div class="section__head"><h2>الأقسام الثلاثة</h2><span class="section__num">01 §</span></div>
+  <div class="kmap" role="img" aria-label="خريطة المرصد: قسم المواقف ثلاثة مداخل، وقسم الديانات ثلاثة مداخل، وقسم الخط الزمني أربعة عشر نقطة، ومجموعها عشرون مدخلًا، والعلاقة بينها ثلاثة خطوط.">
 
-    <article class="file-card" style="margin-top:26px">
-      <div>
-        <p class="file-card__kicker">القسم الأول · تُحاكم بالحجة</p>
-        <h3><a href="mawaqif.html">المواقف</a></h3>
-        <p class="file-card__verdict">ثلاثة مداخل فلسفية: الإيمان بوجود خالق، والإلحاد، ومعضلة الشر. كل مدخل بخمسة حقول، من الموقف في أقوى صياغة له إلى الحد الذي لا يفسره. والقارئ هو الذي يحكم.</p>
-      </div>
-      <ul class="file-nums">
-        <li><span class="n">٣</span><span class="l">مداخل</span></li>
-        <li><span class="n">٥</span><span class="l">حقول في كل مدخل</span></li>
-        <li><span class="n">٢٢</span><span class="l">نصًا أصليًا</span></li>
+    <div class="kmap__hub">
+      <p class="kmap__hub-k">المرصد</p>
+      <p class="kmap__hub-t">٣ أقسام · ٢٠ مدخلًا</p>
+      <p class="kmap__hub-s">كل مدخل بيعدّي نفس الشروط قبل النشر، وآخر حقل فيه «تحقق بنفسك».</p>
+    </div>
+
+    <div class="kmap__rail" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <div class="kmap__branches">
+
+      <section class="kmap__branch">
+        <p class="kmap__num">٠١ §</p>
+        <h2 class="kmap__title"><a href="mawaqif.html">المواقف</a></h2>
+        <p class="kmap__count">٣ مداخل · ٥ حقول للمدخل</p>
+        <p class="kmap__what">أسئلة تُحاكم بالحجة، مش بالأشخاص: الموقف في أقوى صياغة، ثم حجته، ثم أقوى اعتراض عليه، ثم نصوصه، ثم الحاجة اللي ما يفسرهاش.</p>
+        <ul class="kmap__list">
+          <li><a href="theism.html">الإيمان بوجود خالق</a><span>هل العالم محتاج سببًا خارج نفسه؟</span></li>
+          <li><a href="atheism.html">الإلحاد</a><span>هل يكفي عدم الدليل للحكم بعدم الوجود؟</span></li>
+          <li><a href="problem-of-evil.html">معضلة الشر</a><span>لو فيه خالق رحيم، إيه تفسير الألم؟</span></li>
+        </ul>
+        <p class="kmap__link"><a href="mawaqif.html">فهرس القسم والقالب →</a></p>
+      </section>
+
+      <section class="kmap__branch">
+        <p class="kmap__num">٠٢ §</p>
+        <h2 class="kmap__title"><a href="adyan.html">الديانات والمعتقدات</a></h2>
+        <p class="kmap__count">٣ مداخل · ٦ حقول للمدخل</p>
+        <p class="kmap__what">إجابات تاريخية عن الأسئلة نفسها: إيه هي، ومن فين جت والأدلة، ونصوصها، وإيه اللي اتغير عبر الزمن، وفروعها، واللي بيتقال عنها غلط.</p>
+        <ul class="kmap__list">
+          <li><a href="egyptian-religion.html">الديانة المصرية القديمة</a><span>ما بعد الموت، والنظام، وأول ظهور للفكرة.</span></li>
+          <li><a href="greek-mythology.html">الميثولوجيا الإغريقية</a><span>حكاية تشرح العالم، ومكان الإنسان فيها.</span></li>
+          <li><a href="hinduism.html">الهندوسية</a><span>تعدد الصور، والدورة، والنصوص المؤسسة.</span></li>
+        </ul>
+        <p class="kmap__link"><a href="adyan.html">فهرس القسم والقالب →</a></p>
+      </section>
+
+      <section class="kmap__branch">
+        <p class="kmap__num">٠٣ §</p>
+        <h2 class="kmap__title"><a href="zaman.html">الخط الزمني</a></h2>
+        <p class="kmap__count">١٤ نقطة · ٤ حقول للنقطة</p>
+        <p class="kmap__what">إمتى اتغير السؤال نفسه: كل نقطة بتقول إيه اللي اتغير، وإمتى وأين، والدليل ودرجته، وإيه اللي اتخسر في المقايضة.</p>
+        <ul class="kmap__list kmap__list--tight">
+          <li><a href="zaman.html#ch-01">التحكم في النار</a></li>
+          <li><a href="zaman.html#ch-02">الزراعة</a></li>
+          <li><a href="zaman.html#ch-03">الكتابة</a></li>
+          <li><a href="zaman.html#ch-05">المحور</a></li>
+          <li><a href="zaman.html#ch-06">الأديان العالمية</a></li>
+          <li><a href="zaman.html#ch-07">الطباعة</a></li>
+          <li><a href="zaman.html#ch-08">الثورة العلمية</a></li>
+          <li><a href="zaman.html#ch-14">الحوسبة والشبكة</a></li>
+        </ul>
+        <p class="kmap__link"><a href="zaman.html">النقاط الأربعتاشر كلها →</a></p>
+      </section>
+
+    </div>
+
+    <div class="kmap__rel">
+      <p class="kmap__rel-t">العلاقة بين الأقسام</p>
+      <ul class="kmap__rel-list">
+        <li><b>المواقف ← الديانات:</b> السؤال اللي في «المواقف» بيتحوّل في «الديانات» لإجابة تاريخية: إيه اللي قاله الناس فعلًا، وإمتى، وبأي نص.</li>
+        <li><b>الديانات ← الخط الزمني:</b> كل ديانة ليها لحظة ظهور ولحظات تغيّر، والخط الزمني بيحطها في ترتيبها مع غيرها.</li>
+        <li><b>الخط الزمني ← المواقف:</b> التغييرات المادية (الزراعة، الكتابة، الطباعة) هي اللي بتغيّر شكل السؤال نفسه، فترجع للقسم الأول بشكل جديد.</li>
       </ul>
-      <div class="file-card__actions">
-        <a class="btn btn--primary" href="mawaqif.html">افتح القسم</a>
-        <span class="file-card__meta">حجة · اعتراض · نصوص · حدود</span>
-      </div>
-    </article>
+    </div>
 
-    <article class="file-card" style="margin-top:18px">
-      <div>
-        <p class="file-card__kicker">القسم الثاني · تُوثَّق بالتاريخ والنص</p>
-        <h3><a href="adyan.html">الديانات والمعتقدات</a></h3>
-        <p class="file-card__verdict">ثلاثة مداخل اختيرت لتغطية ثلاثة أنواع من المصادر: الديانة المصرية القديمة (أثري)، والميثولوجيا الإغريقية (أدبي)، والهندوسية (تقليد حي). قالب من ستة حقول، وأهم ما فيه الفصل بين الموثق بأثر أو نص معاصر والمتناقل.</p>
-      </div>
-      <ul class="file-nums">
-        <li><span class="n">٣</span><span class="l">مداخل</span></li>
-        <li><span class="n">٦</span><span class="l">حقول في كل مدخل</span></li>
-        <li><span class="n">١٣</span><span class="l">نصًا أصليًا</span></li>
-      </ul>
-      <div class="file-card__actions">
-        <a class="btn btn--primary" href="adyan.html">افتح القسم</a>
-        <span class="file-card__meta">توثيق لا حكم · ما لم يتحقق في كل مدخل</span>
-      </div>
-    </article>
+  </div>
 
-    <article class="file-card" style="margin-top:18px">
-      <div>
-        <p class="file-card__kicker">القسم الثالث · نقاط تحول</p>
-        <h3><a href="zaman.html">الخط الزمني</a></h3>
-        <p class="file-card__verdict">أربعة عشر تغيرًا في تاريخ البشرية، من التحكم في النار إلى الذكاء الاصطناعي. كل نقطة بأربعة حقول: إيه اللي اتغير، وإمتى وأين، والدليل ودرجته، وإيه اللي اتخسر في المقابل. والتواريخ نطاقات لا أرقام.</p>
+  <section class="section" style="margin-top:64px">
+    <div class="section__head"><h2>إزاي تقرا الخريطة</h2><span class="section__num">٠٤ §</span></div>
+    <dl class="defs">
+      <div class="def">
+        <dt>ابدأ من السؤال</dt>
+        <dd>لو اللي يشغلك «إيه الحجة؟» ابدأ من المواقف. ولو اللي يشغلك «مين قال إيه وإمتى؟» ابدأ من الديانات أو الخط الزمني.</dd>
       </div>
-      <ul class="file-nums">
-        <li><span class="n">١٤</span><span class="l">نقطة تحول</span></li>
-        <li><span class="n">٤</span><span class="l">حقول في كل نقطة</span></li>
-        <li><span class="n">٤</span><span class="l">نقاط موصولة بمداخل</span></li>
-      </ul>
-      <div class="file-card__actions">
-        <a class="btn btn--primary" href="zaman.html">افتح القسم</a>
-        <span class="file-card__meta">تغيّر · دليل · ثمن</span>
+      <div class="def">
+        <dt>العدد مش مقياس</dt>
+        <dd>ثلاثة مداخل في كل قسم مش قلة، دي حدود اللي اتكتب لحد الآن. العدد في الخريطة بيتحدّث لوحده لما يتضاف مدخل جديد.</dd>
       </div>
-    </article>
-  </section>
-
-  <section class="section">
-    <div class="section__head"><h2>لماذا ثلاثة قوالب</h2><span class="section__num">02 §</span></div>
-    <p class="prose">القالب يتبع نوع السؤال. الموقف الفلسفي يُقاس بحجته واعتراضه، فلا معنى لسؤاله «متى ظهر» إلا سياقًا. والدين يُقاس بمصادره وتاريخه، فلا معنى لمحاكمته بحجة واحدة. ونقطة التحول تُقاس بدليلها وثمنها، فلا معنى لعرضها بلا تاريخ ولا خسارة.</p>
-    <p class="prose">ولذلك يختلف عدد الحقول في كل قسم: خمسة في المواقف، وستة في الديانات، وأربعة في الخط الزمني. والثابت في الثلاثة واحد: كل ما هو غير محقق يُذكر في آخر الصفحة، وكل اقتباس مفتوح ومصدره مذكور.</p>
-  </section>
-
-  <section class="section">
-    <div class="section__head"><h2>الروابط بين الأقسام</h2><span class="section__num">03 §</span></div>
-    <ul class="limits">
-      <li><strong>معضلة الشر ← الديانات.</strong> الاعتراض الفلسفي على وجود إله خيّر يقابله في القسم الثاني نصوص دينية عن الألم والمصير، والفرق بينهما فرق في نوع السؤال.</li>
-      <li><strong>المحور ← المواقف.</strong> نقطة «المحور» في الخط الزمني تشرح اللحظة التي صار فيها للتاريخ اتجاه وغاية، وهي اللحظة التي صارت فيها الأسئلة الفلسفية ممكنة بالشكل الذي نعرفه.</li>
-      <li><strong>الأديان العالمية ← الديانات.</strong> النقطة السادسة تصل مباشرة بمداخل الديانات، لأن ما تصفه هو انتقال الدين من جماعة إلى عالم.</li>
-    </ul>
-  </section>
-
-  <section class="section">
-    <div class="section__head"><h2>ما ليست</h2><span class="section__num">04 §</span></div>
-    <ul class="limits">
-      <li><strong>ليست حكمًا على الأديان ولا على المواقف.</strong> لا ترجيح ولا تبشير ولا سخرية. الوصف والتوثيق، والحكم للقارئ.</li>
-      <li><strong>ليست موسوعة.</strong> عشرة مداخل وأربع عشرة نقطة، وكل صفحة تشير إلى مصادرها ليكمل القارئ بنفسه.</li>
-      <li><strong>ليست ثابتة.</strong> أي خطأ يُصحح في موضعه، وأي نسبة غير متحققة تُخرج إلى «ما لم يتحقق».</li>
-    </ul>
-    <p style="margin-top:26px"><a href="index.html">← ارجع إلى الرئيسية</a></p>
+      <div class="def">
+        <dt>آخر حقل دايمًا واحد</dt>
+        <dd>كل مدخل بينتهي بحقل «تحقق بنفسك»: خطوة واحدة تفتح بيها المصدر وتشوف بعينك. الشروط كلها في <a href="shurut.html">بوابة التحرير</a>.</dd>
+      </div>
+    </dl>
   </section>
 
 </div>
+
 
 <footer class="site-footer">
   <div class="container">
