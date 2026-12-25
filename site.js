@@ -40,4 +40,24 @@
   /* ---------- الطباعة ---------- */
   var printBtn = document.getElementById('printBtn');
   if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+
+  /* ---------- ظهور الأقسام ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  function showAll() {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  }
+  if (reveals.length) {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -6% 0px' });
+      reveals.forEach(function (el) { io.observe(el); });
+      setTimeout(showAll, 1500);
+    } else {
+      showAll();
+    }
+  }
 })();
+
