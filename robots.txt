@@ -1,2 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://ahmedissamramadan.github.io/al-marsad/sitemap.xml
